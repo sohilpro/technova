@@ -1,0 +1,47 @@
+services:
+  web:
+    build: .
+    container_name: technova-web
+    restart: unless-stopped
+    ports:
+      - '3000:3000'
+    environment:
+      ORIGIN: ${ORIGIN:-http://localhost:3000}
+      DATABASE_URL: postgres://technova:${DB_PASSWORD:-postgres}@db:5432/technova
+      UPLOAD_DIR: /app/uploads
+      BODY_SIZE_LIMIT: 20M
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@technova.ir}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-Admin@12345}
+    volumes:
+      - technova_uploads:/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD-SHELL', 'wget -qO- http://127.0.0.1:3000/healthz || exit 1']
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  db:
+    image: postgres:17-alpine
+    container_name: technova-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: technova
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+      POSTGRES_DB: technova
+    ports:
+      - '55432:5432'
+    volumes:
+      - technova_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U technova -d technova']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  technova_pgdata:
+  technova_uploads:

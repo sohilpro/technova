@@ -1,0 +1,10 @@
+node_modules
+.svelte-kit
+build
+.git
+.env
+npm-debug.log
+Dockerfile
+docker-compose.yml
+uploads
+README.md
