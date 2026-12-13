@@ -44,6 +44,16 @@ export async function getFeaturedProducts(limit = 8): Promise<ProductListItem[]>
 		.limit(limit);
 }
 
+export async function getDiscountedProducts(limit = 8): Promise<ProductListItem[]> {
+	return getDb()
+		.select(listFields)
+		.from(products)
+		.innerJoin(categories, eq(products.categoryId, categories.id))
+		.where(and(eq(products.isActive, true), sql`${products.oldPrice} > ${products.price}`))
+		.orderBy(desc(sql`coalesce(${products.oldPrice}, ${products.price}) - ${products.price}`), desc(products.id))
+		.limit(limit);
+}
+
 function escapeLike(s: string) {
 	return s.replace(/[\\%_]/g, (c) => `\\${c}`);
 }
@@ -136,4 +146,16 @@ export async function getRelatedProducts(
 		.where(and(eq(categories.slug, categorySlug), ne(products.id, excludeId), eq(products.isActive, true)))
 		.orderBy(desc(products.rating))
 		.limit(limit);
+}
+
+export async function getProductsByIds(ids: number[]) {
+	if (ids.length === 0) return [];
+	return getDb()
+		.select({
+			product: products,
+			category: { slug: categories.slug, name: categories.name, icon: categories.icon }
+		})
+		.from(products)
+		.innerJoin(categories, eq(products.categoryId, categories.id))
+		.where(and(inArray(products.id, ids), eq(products.isActive, true)));
 }

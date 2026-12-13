@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Boxes, Database, Container, ShieldCheck, Languages, Gauge, ShoppingCart, LayoutDashboard } from '@lucide/svelte';
+	import { Boxes, Database, Container, ShieldCheck, Languages, Gauge, ShoppingCart, LayoutDashboard, Code2, Send } from '@lucide/svelte';
 	import Breadcrumb from '#lib/components/ui/Breadcrumb.svelte';
 	import Button from '#lib/components/ui/Button.svelte';
 
@@ -23,52 +23,79 @@
 </script>
 
 <svelte:head>
-	<title>درباره پروژه | تک‌نووا</title>
-	<meta name="description" content="تک‌نووا یک نمونه‌کار فروشگاه اینترنتی لوازم دیجیتال با SvelteKit، Drizzle و Docker است." />
+	<title>درباره تک‌نووا | فروشگاه تخصصی لوازم دیجیتال</title>
+	<meta name="description" content="تک‌نووا یک فروشگاه اینترنتی لوازم دیجیتال با SvelteKit، Drizzle و Docker است." />
 </svelte:head>
 
-<div class="container-page py-10">
-	<Breadcrumb items={[{ label: 'خانه', href: '/' }, { label: 'درباره پروژه' }]} />
+<div class="container-page py-8">
+	<Breadcrumb items={[{ label: 'خانه', href: '/' }, { label: 'درباره تک‌نووا' }]} />
 
-	<section class="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-8 sm:p-12 dark:border-slate-800 dark:bg-slate-900">
-		<div class="pointer-events-none absolute -top-20 inset-e-10 size-64 rounded-full bg-brand-400/20 blur-3xl"></div>
-		<span class="inline-flex items-center gap-2 rounded-full bg-brand-50 px-4 py-1.5 text-xs font-semibold text-brand-700 dark:bg-brand-500/15 dark:text-brand-200">
-			<Boxes class="size-4" /> نمونه‌کار SvelteKit
+	<section class="rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-10 dark:border-slate-800 dark:bg-[#161922]">
+		<span class="inline-flex items-center gap-2 rounded-md bg-brand-50 px-3 py-1 text-xs font-bold text-brand-600 dark:bg-brand-500/15 dark:text-brand-300">
+			<Boxes class="size-4" /> معرفی فروشگاه تک‌نووا
 		</span>
-		<h1 class="mt-5 text-3xl leading-[1.5] font-extrabold sm:text-4xl">
-			فروشگاه <span class="gradient-text">تک‌نووا</span>؛ یک پروژه‌ی کامل از صفر تا Docker
+		<h1 class="mt-4 text-2xl leading-10 font-black text-slate-900 sm:text-3xl dark:text-white">
+			فروشگاه تخصصی <span class="text-brand-500">تک‌نووا</span>؛ خرید مطمئن کالای دیجیتال
 		</h1>
-		<p class="mt-4 max-w-2xl leading-8 text-slate-500 dark:text-slate-400">
-			تک‌نووا یک فروشگاه اینترنتی لوازم دیجیتال است که به‌عنوان نمونه‌کار ساخته شده تا نشان دهد یک محصول واقعی با
-			SvelteKit و مدرن‌ترین ابزارهای اکوسیستم آن چگونه طراحی، پیاده‌سازی و دیپلوی می‌شود. داده‌های فروشگاه نمونه است و
-			درگاه پرداخت واقعی ندارد.
+		<p class="mt-3 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base dark:text-slate-300">
+			تک‌نووا یک فروشگاه اینترنتی لوازم دیجیتال است که با هدف ارائه تجربه خرید سریع، شفاف و مشابه فروشگاه‌های
+			معتبر ایرانی طراحی و پیاده‌سازی شده است. این پروژه به‌عنوان نمونه‌کار کامل با SvelteKit ساخته شده و
+			داده‌های آن آزمایشی است.
 		</p>
-		<div class="mt-7 flex flex-wrap gap-3">
+		<div class="mt-6 flex flex-wrap items-center gap-3">
 			<Button href="/products">مشاهده فروشگاه</Button>
-			<Button href="/login" variant="outline">ورود به پنل مدیریت</Button>
+			<Button href="/login" variant="outline">ورود به حساب / پنل</Button>
+		</div>
+
+		<div class="mt-6 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-5 text-xs dark:border-slate-800">
+			<span class="font-bold text-slate-700 dark:text-slate-200">
+				توسعه‌دهنده: <span dir="ltr" class="text-brand-600 dark:text-brand-400">sohilpro</span>
+			</span>
+			<a
+				href="https://github.com/sohilpro"
+				target="_blank"
+				rel="noopener noreferrer"
+				class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+			>
+				<Code2 class="size-3.5 text-slate-500" />
+				<span dir="ltr">github.com/sohilpro</span>
+			</a>
+			<a
+				href="https://t.me/sohilpro"
+				target="_blank"
+				rel="noopener noreferrer"
+				class="inline-flex items-center gap-1.5 rounded-lg border border-sky-200 bg-sky-50 px-3 py-1.5 font-semibold text-sky-700 transition hover:bg-sky-100 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-300"
+			>
+				<Send class="size-3.5" />
+				<span dir="ltr">t.me/sohilpro</span>
+			</a>
 		</div>
 	</section>
 
-	<section class="mt-14">
-		<h2 class="mb-6 text-xl font-extrabold">امکانات</h2>
+	<section class="mt-10">
+		<h2 class="mb-5 text-lg font-extrabold text-slate-900 dark:text-white">امکانات و قابلیت‌های فروشگاه</h2>
 		<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 			{#each features as f}
-				<div class="rounded-2xl border border-slate-200/80 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-					<span class="grid size-11 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-200"><f.icon class="size-6" /></span>
-					<h3 class="mt-4 font-bold">{f.title}</h3>
-					<p class="mt-2 text-sm leading-7 text-slate-500 dark:text-slate-400">{f.text}</p>
+				<div class="rounded-xl border border-slate-200/90 bg-white p-5 dark:border-slate-800 dark:bg-[#161922]">
+					<span class="grid size-10 place-items-center rounded-lg bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-300">
+						<f.icon class="size-5" />
+					</span>
+					<h3 class="mt-3.5 text-sm font-extrabold">{f.title}</h3>
+					<p class="mt-1.5 text-xs leading-6 text-slate-500 dark:text-slate-400">{f.text}</p>
 				</div>
 			{/each}
 		</div>
 	</section>
 
-	<section class="mt-14">
-		<h2 class="mb-6 flex items-center gap-2 text-xl font-extrabold"><Container class="size-6 text-brand-500" /> تکنولوژی‌ها</h2>
+	<section class="mt-10">
+		<h2 class="mb-5 flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
+			<Container class="size-5 text-brand-500" /> تکنولوژی‌های به‌کاررفته
+		</h2>
 		<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
 			{#each stack as s}
-				<div class="rounded-2xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-					<p class="font-bold text-brand-700 dark:text-brand-300" dir="ltr">{s.name}</p>
-					<p class="mt-1 text-sm text-slate-500 dark:text-slate-400">{s.desc}</p>
+				<div class="rounded-xl border border-slate-200/90 bg-white p-4 dark:border-slate-800 dark:bg-[#161922]">
+					<p class="text-sm font-bold text-brand-600 dark:text-brand-400" dir="ltr">{s.name}</p>
+					<p class="mt-1 text-xs text-slate-500 dark:text-slate-400">{s.desc}</p>
 				</div>
 			{/each}
 		</div>

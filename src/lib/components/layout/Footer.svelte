@@ -1,6 +1,9 @@
 <script lang="ts">
 	import { Cpu, ArrowUp, Truck, Headset, RotateCcw, ShieldCheck, Phone, Mail, MapPin } from '@lucide/svelte';
+	import type { CategoryWithCount } from '#lib/types.js';
 	import { toFa } from '#lib/utils.js';
+
+	let { categories = [] }: { categories?: CategoryWithCount[] } = $props();
 
 	const year = toFa(1405);
 
@@ -16,9 +19,8 @@
 	}
 </script>
 
-<footer class="mt-20 border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-[#14171f]">
+<footer class="mt-16 border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-[#14171f]">
 	<div class="container-page py-10">
-		<!-- ردیف لوگو و بازگشت به بالا -->
 		<div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-6 dark:border-slate-800">
 			<div class="flex items-center gap-3">
 				<span class="grid size-10 place-items-center rounded-xl bg-brand-500 text-white">
@@ -41,11 +43,10 @@
 			</button>
 		</div>
 
-		<!-- شماره تماس و ساعت پاسخگویی -->
 		<div class="flex flex-wrap items-center gap-x-6 gap-y-2 py-5 text-xs text-slate-500 dark:text-slate-400">
 			<span class="flex items-center gap-1.5">
 				<Phone class="size-4 text-slate-400" />
-				تلفن پشتیبانی: <strong dir="ltr" class="text-slate-800 dark:text-slate-200">{toFa('021-12345678')}</strong>
+				تلفن پشتیبانی: <strong dir="ltr" class="text-slate-800 dark:text-slate-200">۰{toFa(21)}-{toFa(12345678)}</strong>
 			</span>
 			<span class="hidden h-3.5 w-px bg-slate-200 sm:block dark:bg-slate-700"></span>
 			<span>۷ روز هفته، از ساعت {toFa(9)} تا {toFa(21)} پاسخگوی شما هستیم</span>
@@ -56,7 +57,6 @@
 			</span>
 		</div>
 
-		<!-- نوار ۴ گانه ضمانت‌ها -->
 		<div class="grid grid-cols-2 gap-4 border-y border-slate-100 py-7 lg:grid-cols-4 dark:border-slate-800">
 			{#each guarantees as g}
 				<div class="flex items-center gap-3">
@@ -71,7 +71,6 @@
 			{/each}
 		</div>
 
-		<!-- ستون‌های لینک و نمادها -->
 		<div class="grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-4">
 			<div>
 				<h3 class="mb-4 text-sm font-extrabold text-slate-900 dark:text-white">با تک‌نووا</h3>
@@ -79,23 +78,26 @@
 					<li><a class="transition hover:text-brand-500" href="/about">درباره تک‌نووا</a></li>
 					<li><a class="transition hover:text-brand-500" href="/products">فروشگاه کالاهای دیجیتال</a></li>
 					<li><a class="transition hover:text-brand-500" href="/products?onSale=1">پیشنهادهای شگفت‌انگیز</a></li>
+					<li><a class="transition hover:text-brand-500" href="/compare">مقایسه محصولات</a></li>
+					<li><a class="transition hover:text-brand-500" href="/wishlist">لیست علاقه‌مندی‌ها</a></li>
+				</ul>
+			</div>
+
+			<div>
+				<h3 class="mb-4 text-sm font-extrabold text-slate-900 dark:text-white">دسته‌بندی‌های فروشگاه</h3>
+				<ul class="space-y-2.5 text-[13px] text-slate-500 dark:text-slate-400">
+					{#each categories.slice(0, 5) as cat}
+						<li>
+							<a class="transition hover:text-brand-500" href="/products?category={cat.slug}">{cat.name}</a>
+						</li>
+					{/each}
+				</ul>
+			</div>
+
+			<div>
+				<h3 class="mb-4 text-sm font-extrabold text-slate-900 dark:text-white">خدمات مشتریان</h3>
+				<ul class="space-y-2.5 text-[13px] text-slate-500 dark:text-slate-400">
 					<li><a class="transition hover:text-brand-500" href="/account">پیگیری سفارش‌ها</a></li>
-				</ul>
-			</div>
-
-			<div>
-				<h3 class="mb-4 text-sm font-extrabold text-slate-900 dark:text-white">دسته‌بندی‌های محبوب</h3>
-				<ul class="space-y-2.5 text-[13px] text-slate-500 dark:text-slate-400">
-					<li><a class="transition hover:text-brand-500" href="/products?category=mobile">خرید گوشی موبایل</a></li>
-					<li><a class="transition hover:text-brand-500" href="/products?category=laptop">خرید لپ‌تاپ و اولترابوک</a></li>
-					<li><a class="transition hover:text-brand-500" href="/products?category=tablet">تبلت و آیپد</a></li>
-					<li><a class="transition hover:text-brand-500" href="/products?category=smartwatch">ساعت و مچ‌بند هوشمند</a></li>
-				</ul>
-			</div>
-
-			<div>
-				<h3 class="mb-4 text-sm font-extrabold text-slate-900 dark:text-white">راهنمای خرید و خدمات</h3>
-				<ul class="space-y-2.5 text-[13px] text-slate-500 dark:text-slate-400">
 					<li><a class="transition hover:text-brand-500" href="/cart">مشاهده سبد خرید</a></li>
 					<li><a class="transition hover:text-brand-500" href="/products?sort=discount">تخفیف‌های ویژه</a></li>
 					<li class="flex items-center gap-1.5 text-slate-500">
@@ -126,7 +128,36 @@
 		</div>
 	</div>
 
-	<div class="border-t border-slate-100 bg-slate-50 py-4 text-center text-xs text-slate-500 dark:border-slate-800 dark:bg-[#0f1117] dark:text-slate-400">
-		© {year} فروشگاه اینترنتی <strong class="text-slate-700 dark:text-slate-200">تک‌نووا</strong> — تمامی حقوق محفوظ است.
+	<div class="border-t border-slate-100 bg-slate-50 py-4 text-xs text-slate-500 dark:border-slate-800 dark:bg-[#0f1117] dark:text-slate-400">
+		<div class="container-page flex flex-wrap items-center justify-between gap-3 text-center sm:text-start">
+			<p>
+				© {year} فروشگاه اینترنتی <strong class="text-slate-700 dark:text-slate-200">تک‌نووا</strong> — تمامی حقوق محفوظ است.
+			</p>
+			<div class="mx-auto flex flex-wrap items-center justify-center gap-3 sm:mx-0">
+				<span>
+					طراحی و توسعه: <strong dir="ltr" class="text-slate-700 dark:text-slate-200">sohilpro</strong>
+				</span>
+				<span class="h-3 w-px bg-slate-300 dark:bg-slate-700"></span>
+				<a
+					href="https://github.com/sohilpro"
+					target="_blank"
+					rel="noopener noreferrer"
+					dir="ltr"
+					class="font-semibold text-slate-600 transition hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-400"
+				>
+					GitHub: @sohilpro
+				</a>
+				<span class="h-3 w-px bg-slate-300 dark:bg-slate-700"></span>
+				<a
+					href="https://t.me/sohilpro"
+					target="_blank"
+					rel="noopener noreferrer"
+					dir="ltr"
+					class="font-semibold text-sky-600 transition hover:underline dark:text-sky-400"
+				>
+					Telegram: @sohilpro
+				</a>
+			</div>
+		</div>
 	</div>
 </footer>

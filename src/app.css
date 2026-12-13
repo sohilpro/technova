@@ -6,29 +6,48 @@
 @theme {
 	--font-sans: 'Vazirmatn Variable', ui-sans-serif, system-ui, sans-serif;
 
-	/* رنگ اصلی فروشگاه: قرمز مرجانی اصیل فروشگاه‌های ایرانی */
-	--color-brand-50: oklch(0.97 0.015 15);
-	--color-brand-100: oklch(0.94 0.035 15);
-	--color-brand-200: oklch(0.88 0.075 15);
-	--color-brand-300: oklch(0.79 0.13 15);
-	--color-brand-400: oklch(0.69 0.19 15);
-	--color-brand-500: oklch(0.59 0.22 15);
-	--color-brand-600: oklch(0.53 0.22 15);
-	--color-brand-700: oklch(0.46 0.19 15);
-	--color-brand-800: oklch(0.39 0.15 15);
-	--color-brand-900: oklch(0.32 0.11 15);
+	/* پالت اصلی فروشگاه تخصصی دیجیتال تک‌نووا */
+	--color-brand-50: oklch(0.97 0.014 16);
+	--color-brand-100: oklch(0.94 0.032 16);
+	--color-brand-200: oklch(0.88 0.07 16);
+	--color-brand-300: oklch(0.79 0.125 16);
+	--color-brand-400: oklch(0.69 0.185 16);
+	--color-brand-500: oklch(0.59 0.22 16);
+	--color-brand-600: oklch(0.52 0.215 16);
+	--color-brand-700: oklch(0.45 0.185 16);
+	--color-brand-800: oklch(0.38 0.145 16);
+	--color-brand-900: oklch(0.31 0.11 16);
 
-	/* رنگ مکمل: آبی فیروزه‌ای اعتماد */
-	--color-accent-400: oklch(0.75 0.13 225);
-	--color-accent-500: oklch(0.64 0.15 230);
-	--color-accent-600: oklch(0.55 0.14 232);
+	/* رنگ اعتماد و لینک‌های فنی */
+	--color-accent-400: oklch(0.74 0.12 228);
+	--color-accent-500: oklch(0.62 0.14 232);
+	--color-accent-600: oklch(0.53 0.135 234);
 
-	/* رنگ تخفیف و هشدار */
-	--color-spark-500: oklch(0.59 0.22 15);
-	--color-spark-600: oklch(0.51 0.21 15);
+	/* رنگ هشدار و تخفیف */
+	--color-spark-500: oklch(0.59 0.22 16);
+	--color-spark-600: oklch(0.52 0.215 16);
 
-	--shadow-soft: 0 6px 20px -8px oklch(0.2 0.02 250 / 0.12);
-	--shadow-card: 0 1px 4px 0 oklch(0.2 0.02 250 / 0.06), 0 1px 2px -1px oklch(0.2 0.02 250 / 0.04);
+	/* توکن‌های سطح، حاشیه و سایه */
+	--shadow-soft: 0 4px 16px -4px oklch(0.2 0.02 250 / 0.09);
+	--shadow-card: 0 1px 3px 0 oklch(0.2 0.02 250 / 0.05);
+}
+
+:root {
+	--surface-page: #f5f6f8;
+	--surface-card: #ffffff;
+	--surface-subtle: #f1f3f6;
+	--border-subtle: #e5e7eb;
+	--border-strong: #d1d5db;
+	--radius-card: 0.75rem;
+	--radius-control: 0.5rem;
+}
+
+.dark {
+	--surface-page: #0f1117;
+	--surface-card: #161922;
+	--surface-subtle: #1e2330;
+	--border-subtle: #252a38;
+	--border-strong: #333a4d;
 }
 
 @layer base {
@@ -38,7 +57,8 @@
 		font-feature-settings: 'ss01' on;
 	}
 	body {
-		@apply bg-[#f5f6f8] text-slate-800 antialiased dark:bg-[#0f1117] dark:text-slate-100;
+		background-color: var(--surface-page);
+		@apply text-slate-800 antialiased dark:text-slate-100;
 	}
 	::selection {
 		@apply bg-brand-100 text-brand-900 dark:bg-brand-900/50 dark:text-brand-100;
@@ -46,19 +66,23 @@
 }
 
 @utility container-page {
-	@apply mx-auto w-full max-w-[1340px] px-4 sm:px-6;
+	@apply mx-auto w-full max-w-[1360px] px-4 sm:px-6;
+}
+
+@utility surface-card {
+	background-color: var(--surface-card);
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-card);
 }
 
 @utility gradient-brand {
 	background-color: var(--color-brand-500);
-	background-image: linear-gradient(135deg, var(--color-brand-600), var(--color-brand-500));
 }
 
 @utility gradient-text {
-	color: var(--color-brand-600);
+	color: var(--color-brand-500);
 }
 
-/* اسکرول افقی تمیز برای نوار شگفت‌انگیزها */
 .no-scrollbar::-webkit-scrollbar {
 	display: none;
 }
